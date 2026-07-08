@@ -8,7 +8,10 @@ import astropy.units as u
 import spiceypy as spice
 from hermpy.utils import Constants as c
 from hermpy.net import ClientSPICE
+from hermpy.utils.constants import mercury_radius
 
+
+u.add_enabled_units([mercury_radius])
 
 home_dir = os.getenv("HOME")
 data_dir = os.path.join(home_dir, ".hermpy/")
@@ -36,13 +39,6 @@ spice_client.KERNEL_LOCATIONS.update(
         },
     }
 )
-
-
-# Define custom Mercury radii unit
-mercury_rad = c.MERCURY_RADIUS.to("km")
-R_M = u.def_unit("R_M", mercury_rad)
-
-u.add_enabled_units(R_M)
 
 
 def abs_r(mag_data):

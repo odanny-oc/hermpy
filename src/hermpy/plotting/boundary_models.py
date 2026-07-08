@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from typing import Literal
+from hermpy.utils.Constants import 
 
 
 def plot_magnetospheric_boundaries(
